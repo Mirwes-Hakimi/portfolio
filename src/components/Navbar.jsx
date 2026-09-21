@@ -1,144 +1,106 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import ContactButton from './ui/ContactButton';
+import { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import Logo from './ui/Logo';
+import Button from './ui/Button';
+import useActiveSection from '../hooks/useActiveSection';
+import { navLinks } from '../data/content';
 
-const links = [
-  { label: 'About', id: 'about' },
-  { label: 'Services', id: 'services' },
-  { label: 'Work', id: 'work' },
-  { label: 'Contact', id: 'contact' },
-];
-
-const scrollTo = (id) =>
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-
-/* ── Logo mark: gradient square + circuit-K SVG ── */
-const LogoMark = () => (
-  <div className="flex items-center gap-2.5 flex-shrink-0">
-    {/* Icon */}
-    <div
-      className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-      style={{ background: 'linear-gradient(135deg, #4338ca 0%, #7c3aed 100%)' }}
-    >
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-        {/* Vertical bar of K */}
-        <line x1="5" y1="2" x2="5" y2="16" stroke="white" strokeWidth="2.4" strokeLinecap="round" />
-        {/* Upper arm */}
-        <line x1="5" y1="9" x2="14" y2="2" stroke="white" strokeWidth="2.4" strokeLinecap="round" />
-        {/* Lower arm */}
-        <line x1="5" y1="9" x2="14" y2="16" stroke="white" strokeWidth="2.4" strokeLinecap="round" />
-        {/* Circuit node at junction */}
-        <circle cx="5" cy="9" r="2.2" fill="white" />
-      </svg>
-    </div>
-    {/* Wordmark */}
-    <div className="leading-none">
-      <span className="font-kanit font-black text-base text-white tracking-wide">KBL</span>
-      <span className="hidden sm:inline font-kanit font-black text-base text-white/30 tracking-wide ml-1">Web Solutions</span>
-    </div>
-  </div>
-);
+const sectionIds = navLinks.map((l) => l.id);
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const active = useActiveSection(sectionIds);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  return (
-    <>
-      <motion.header
-        initial={{ y: -72, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled ? 'bg-[#0c0c0c]/88 backdrop-blur-md border-b border-white/5' : ''
-        }`}
-      >
-        <nav className="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="cursor-pointer"
-            aria-label="Back to top"
-          >
-            <LogoMark />
-          </button>
+  // Close the mobile menu with Escape, and when the viewport grows to desktop.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    const onResize = () => window.innerWidth >= 768 && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [open]);
 
-          {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-10">
-            {links.map(({ label, id }) => (
-              <button
-                key={id}
-                onClick={() => scrollTo(id)}
-                className="text-sm text-white/40 hover:text-white transition-colors duration-200 cursor-pointer"
+  const solid = scrolled || open;
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+        solid ? 'border-white/[0.08] bg-ink-950/85 backdrop-blur-xl' : 'border-transparent bg-transparent'
+      }`}
+    >
+      <nav className="container-page flex h-16 items-center justify-between" aria-label="Primary">
+        <a href="#top" aria-label="KBL Web Solutions, back to top" onClick={() => setOpen(false)}>
+          <Logo />
+        </a>
+
+        <ul className="hidden items-center gap-1 md:flex">
+          {navLinks.map(({ label, id }) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                aria-current={active === id ? 'true' : undefined}
+                className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                  active === id ? 'text-fg' : 'text-muted hover:text-fg'
+                }`}
               >
                 {label}
-              </button>
-            ))}
-          </div>
+              </a>
+            </li>
+          ))}
+        </ul>
 
-          <div className="hidden md:block">
-            <ContactButton label="Get in touch" />
-          </div>
-
-          {/* Mobile hamburger */}
+        <div className="flex items-center gap-2">
+          <Button href="#contact" size="md" className="hidden md:inline-flex">
+            Start a Project
+          </Button>
           <button
+            type="button"
+            className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-fg md:hidden"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle menu"
-            className="md:hidden flex flex-col gap-[5px] p-1 cursor-pointer"
           >
-            <motion.span
-              animate={open ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
-              transition={{ duration: 0.2 }}
-              className="block w-5 h-px bg-white"
-            />
-            <motion.span
-              animate={open ? { opacity: 0 } : { opacity: 1 }}
-              transition={{ duration: 0.15 }}
-              className="block w-5 h-px bg-white"
-            />
-            <motion.span
-              animate={open ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }}
-              transition={{ duration: 0.2 }}
-              className="block w-5 h-px bg-white"
-            />
+            {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
-        </nav>
-      </motion.header>
+        </div>
+      </nav>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="mobile-menu"
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.22, ease: 'easeInOut' }}
-            className="fixed inset-x-0 top-16 z-40 bg-[#0c0c0c]/96 backdrop-blur-xl border-b border-white/8 md:hidden"
-          >
-            <div className="px-6 py-8 flex flex-col gap-6">
-              {links.map(({ label, id }) => (
-                <button
-                  key={id}
-                  onClick={() => { scrollTo(id); setOpen(false); }}
-                  className="text-2xl font-kanit font-black text-left text-white/50 hover:text-white transition-colors cursor-pointer"
+      {open && (
+        <div id="mobile-menu" className="border-t border-white/[0.08] md:hidden">
+          <ul className="container-page flex flex-col py-3">
+            {navLinks.map(({ label, id }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  onClick={() => setOpen(false)}
+                  className="flex h-12 items-center border-b border-white/[0.06] text-lg font-medium text-fg"
                 >
                   {label}
-                </button>
-              ))}
-              <div className="pt-4">
-                <ContactButton label="Get in touch" onClick={() => setOpen(false)} />
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+                </a>
+              </li>
+            ))}
+            <li className="pt-4 pb-2">
+              <Button href="#contact" size="lg" arrow className="w-full" onClick={() => setOpen(false)}>
+                Start a Project
+              </Button>
+            </li>
+          </ul>
+        </div>
+      )}
+    </header>
   );
 };
 

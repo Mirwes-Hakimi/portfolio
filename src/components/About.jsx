@@ -1,63 +1,100 @@
-import FadeIn from './ui/FadeIn';
-import AnimatedText from './ui/AnimatedText';
-import ContactButton from './ui/ContactButton';
-
-const pillars = [
-  { label: 'Fast', desc: 'We ship in days, not months.' },
-  { label: 'Reliable', desc: 'Production-grade code that scales.' },
-  { label: 'Modern', desc: 'Cutting-edge stack, always.' },
-];
+import Reveal from './ui/Reveal';
+import { LogoMark } from './ui/Logo';
+import Icon, { GithubIcon, LinkedinIcon } from './ui/Icon';
+import SectionHeading from './ui/SectionHeading';
+import { principles, site } from '../data/content';
 
 const About = () => (
-  <section id="about" className="px-6 md:px-10 py-32 max-w-7xl mx-auto">
-    <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-start">
+  <section id="about" className="section border-t border-white/[0.06]" aria-labelledby="about-title">
+    <div className="container-page">
+      <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div>
+          <SectionHeading
+            id="about-title"
+            eyebrow="About"
+            title="A web and AI development business focused on better digital experiences"
+          />
+          <Reveal className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-muted sm:text-lg">
+            <p>
+              KBL Web Solutions is a web development business based in the San Francisco Bay Area, founded and run by{' '}
+              <span className="font-medium text-fg">{site.owner}</span>. I help businesses build websites people trust,
+              applications that fit the way they work, and AI features that save time.
+            </p>
+            <p>
+              Much of my work serves multilingual communities across Northern California, so I care about clarity,
+              accessibility and getting the details right, from the first call to launch and beyond.
+            </p>
+          </Reveal>
 
-      {/* Left */}
-      <FadeIn>
-        <p className="text-xs text-white/25 uppercase tracking-widest mb-8">About us</p>
-        <h2
-          className="font-kanit font-black text-white leading-none tracking-tight"
-          style={{ fontSize: 'clamp(2.8rem, 6vw, 5.5rem)' }}
-        >
-          We build things
-          <br />
-          <span className="text-white/22">that work.</span>
-        </h2>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-3">
+            {principles.map((item, i) => (
+              <Reveal as="li" key={item.title} delay={i * 80}>
+                <div className="h-full border-l border-indigo-300/30 pl-4">
+                  <h3 className="text-[15px] font-semibold text-fg">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
 
-        {/* Three pillars */}
-        <div className="mt-10 flex flex-col gap-px border border-white/8 rounded-2xl overflow-hidden">
-          {pillars.map(({ label, desc }) => (
-            <div
-              key={label}
-              className="flex items-center gap-5 px-5 py-4"
-              style={{ background: 'rgba(255,255,255,0.02)' }}
-            >
-              <span
-                className="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0 text-[10px] font-kanit font-black text-violet-400"
-                style={{ background: 'rgba(139,92,246,0.12)', border: '1px solid rgba(139,92,246,0.25)' }}
-              >
-                ✓
-              </span>
+        <Reveal delay={120}>
+          <aside className="card p-6 sm:p-8" aria-label={`About ${site.owner}`}>
+            <div className="flex items-center gap-4">
+              <LogoMark className="h-14 w-14 rounded-2xl" />
               <div>
-                <span className="text-white text-sm font-kanit font-bold">{label}</span>
-                <span className="text-white/35 text-sm ml-2">{desc}</span>
+                <p className="text-lg font-semibold tracking-tight text-fg">{site.owner}</p>
+                <p className="text-sm text-muted">Founder &amp; developer, KBL Web Solutions</p>
               </div>
             </div>
-          ))}
-        </div>
-      </FadeIn>
 
-      {/* Right */}
-      <div className="flex flex-col gap-10 md:pt-16">
-        <AnimatedText
-          text="KBL Web Solutions builds AI agents and web applications for businesses that want to move fast and stand out. From voice agents that answer your calls to multilingual apps serving thousands of users, we turn ideas into working software. Let's build something that works."
-          className="text-white/52 text-lg md:text-xl leading-relaxed"
-        />
-        <FadeIn delay={0.3}>
-          <ContactButton label="Work with us" />
-        </FadeIn>
+            <dl className="mt-7 space-y-4 border-t border-white/[0.07] pt-6 text-sm">
+              <div className="flex gap-3">
+                <dt className="w-24 shrink-0 font-mono text-xs uppercase tracking-wider text-subtle">Based in</dt>
+                <dd className="text-fg">{site.location}</dd>
+              </div>
+              <div className="flex gap-3">
+                <dt className="w-24 shrink-0 font-mono text-xs uppercase tracking-wider text-subtle">Languages</dt>
+                <dd className="text-fg">English, Farsi, Pashto</dd>
+              </div>
+              <div className="flex gap-3">
+                <dt className="w-24 shrink-0 font-mono text-xs uppercase tracking-wider text-subtle">Focus</dt>
+                <dd className="text-fg">React &amp; Next.js front ends, custom web apps, AI integration</dd>
+              </div>
+            </dl>
+
+            <div className="mt-7 flex flex-wrap gap-3 border-t border-white/[0.07] pt-6">
+              <a
+                href={site.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 items-center gap-2 rounded-full border border-white/12 px-4 text-sm font-medium text-muted transition-colors hover:border-white/30 hover:text-fg"
+              >
+                <GithubIcon className="h-4 w-4" />
+                GitHub
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 items-center gap-2 rounded-full border border-white/12 px-4 text-sm font-medium text-muted transition-colors hover:border-white/30 hover:text-fg"
+              >
+                <LinkedinIcon className="h-4 w-4" />
+                LinkedIn
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+              <a
+                href={`mailto:${site.email}`}
+                className="inline-flex h-10 items-center gap-2 rounded-full border border-white/12 px-4 text-sm font-medium text-muted transition-colors hover:border-white/30 hover:text-fg"
+              >
+                <Icon name="Mail" className="h-4 w-4" />
+                Email
+              </a>
+            </div>
+          </aside>
+        </Reveal>
       </div>
-
     </div>
   </section>
 );

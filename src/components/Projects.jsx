@@ -1,237 +1,181 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { Phone } from 'lucide-react';
-import FadeIn from './ui/FadeIn';
-import LiveProjectButton from './ui/LiveProjectButton';
+import Reveal from './ui/Reveal';
+import Icon, { GithubIcon } from './ui/Icon';
+import Button from './ui/Button';
+import SectionHeading from './ui/SectionHeading';
+import { projects, site } from '../data/content';
 
-const projects = [
-  {
-    num: '01',
-    title: 'DMV Practice Quiz App',
-    status: 'Live Product',
-    statusStyle: 'text-emerald-400 border-emerald-400/30 bg-emerald-400/10',
-    dotStyle: 'bg-emerald-400',
-    desc: 'An AI-powered multilingual California DMV practice quiz serving Farsi, Dari, and Pashto speakers. Built with Next.js, TypeScript, the OpenAI API, and Tailwind CSS.',
-    tech: ['Next.js', 'TypeScript', 'OpenAI API', 'Tailwind CSS'],
-    /* Main screenshot + two detail fills from other real screenshots */
-    images: ['/DMVpracticeTest.png', '/ss-1.png', '/ss-2.png'],
-    href: 'https://www.dmvfarsipashto.com',
-    cardBg: 'linear-gradient(160deg, #101018 0%, #0d0d0d 100%)',
-    type: 'screenshots',
-  },
-  {
-    num: '02',
-    title: 'AI Voice Agent',
-    status: 'Demo',
-    statusStyle: 'text-blue-400 border-blue-400/30 bg-blue-400/10',
-    dotStyle: 'bg-blue-400',
-    desc: 'A live AI receptionist built on Retell AI with a dedicated phone number, role-playing across multiple business verticals. Answering, booking, and qualifying calls in real time.',
-    tech: ['Retell AI', 'React', 'Node.js', 'Webhooks'],
-    images: [],
-    href: null,
-    cardBg: 'linear-gradient(160deg, #070d1a 0%, #0c0c0c 100%)',
-    type: 'visual',   // rendered as a designed panel, no screenshot
-  },
-  {
-    num: '03',
-    title: 'Linkneat',
-    status: 'Client',
-    statusStyle: 'text-violet-400 border-violet-400/30 bg-violet-400/10',
-    dotStyle: 'bg-violet-400',
-    desc: 'A client site for Linkneat Career & Tax Services, deployed on Vercel. Clean, conversion-focused design with a working contact pipeline.',
-    tech: ['Next.js', 'Tailwind CSS', 'Vercel'],
-    images: ['/Linkneat.png', '/ss-3.png', '/ss-4.png'],
-    href: 'https://www.linkneat.com',
-    cardBg: 'linear-gradient(160deg, #0d1018 0%, #0c0c0c 100%)',
-    type: 'screenshots',
-  },
-];
+const host = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
-/* Waveform bars for the AI Voice Agent visual panel */
-const Waveform = () => (
-  <div className="flex items-center gap-1.5">
-    {[0.4, 0.9, 0.6, 1, 0.7, 0.85, 0.5, 0.95, 0.65, 0.8].map((h, i) => (
-      <motion.div
-        key={i}
-        animate={{ scaleY: [h * 0.3, h, h * 0.3] }}
-        transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.09, ease: 'easeInOut' }}
-        className="w-1 rounded-full bg-blue-400/70 origin-bottom"
-        style={{ height: '36px' }}
-      />
-    ))}
-  </div>
-);
-
-/* Full right panel for the voice agent card */
-const VoiceVisual = () => (
-  <div
-    className="flex-1 flex items-center justify-center p-8"
-    style={{ borderLeft: '1px solid rgba(255,255,255,0.06)' }}
+const ProjectImage = ({ project, priority = false, sizes }) => (
+  <a
+    href={project.live}
+    target="_blank"
+    rel="noopener noreferrer"
+    tabIndex={-1}
+    aria-hidden="true"
+    className="block overflow-hidden rounded-xl border border-white/10 bg-ink-800"
   >
-    <div className="flex flex-col items-center gap-8">
-      {/* Pulsing phone ring */}
-      <div className="relative flex items-center justify-center">
-        {[1, 1.5, 2].map((scale, i) => (
-          <motion.div
-            key={i}
-            animate={{ scale: [scale, scale * 1.15, scale], opacity: [0.12, 0, 0.12] }}
-            transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.5 }}
-            className="absolute w-20 h-20 rounded-full border border-blue-400/30"
-          />
-        ))}
-        <div
-          className="relative w-20 h-20 rounded-2xl flex items-center justify-center z-10"
-          style={{ background: 'rgba(96,165,250,0.12)', border: '1px solid rgba(96,165,250,0.25)' }}
-        >
-          <Phone size={30} className="text-blue-400" />
-        </div>
-      </div>
+    <div className="flex h-8 items-center gap-1.5 border-b border-white/[0.08] bg-ink-700/70 px-3.5">
+      <span className="h-2 w-2 rounded-full bg-white/15" />
+      <span className="h-2 w-2 rounded-full bg-white/15" />
+      <span className="h-2 w-2 rounded-full bg-white/15" />
+      <span className="ml-2 min-w-0 flex-1 truncate rounded bg-black/30 px-2.5 py-0.5 font-mono text-[10.5px] text-subtle">
+        {host(project.live)}
+      </span>
+    </div>
+    <img
+      src={project.image.src1280}
+      srcSet={`${project.image.src720} 720w, ${project.image.src1280} 1280w`}
+      sizes={sizes}
+      width="1280"
+      height="800"
+      alt={project.alt}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+      className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.015]"
+    />
+  </a>
+);
 
-      <Waveform />
-
-      <div className="text-center space-y-1">
-        <p className="text-white/60 text-sm font-kanit font-bold">(925) 334-8542</p>
-        <p className="text-white/25 text-xs">Call to hear a live demo</p>
-      </div>
-
-      {/* Simulated transcript bubble */}
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: [0, 1, 1, 0], y: [8, 0, 0, -4] }}
-        transition={{ duration: 4, repeat: Infinity, repeatDelay: 2 }}
-        className="rounded-xl px-4 py-2.5 max-w-[200px]"
-        style={{ background: 'rgba(96,165,250,0.1)', border: '1px solid rgba(96,165,250,0.2)' }}
+const ProjectLinks = ({ project }) => (
+  <div className="flex flex-wrap items-center gap-3">
+    <Button href={project.live} external arrow variant="secondary" aria-label={`Visit ${project.name} live site (opens in a new tab)`}>
+      Live site
+    </Button>
+    {project.github && (
+      <Button
+        href={project.github}
+        external
+        variant="secondary"
+        aria-label={`View ${project.name} source code on GitHub (opens in a new tab)`}
       >
-        <p className="text-blue-300/80 text-xs leading-relaxed">
-          "Hi, thanks for calling — how can I help you today?"
-        </p>
-      </motion.div>
-    </div>
+        <GithubIcon className="h-4 w-4" />
+        Source code
+      </Button>
+    )}
   </div>
 );
 
-/* Screenshot right panel */
-const ScreenshotPanel = ({ project }) => (
-  <div className="flex-1 p-5 md:p-8 flex flex-col gap-4">
-    <div
-      className="flex-1 rounded-xl overflow-hidden min-h-[180px]"
-      style={{ background: '#111' }}
+const TechList = ({ tech }) => (
+  <ul className="flex flex-wrap gap-2" aria-label="Technology used">
+    {tech.map((t) => (
+      <li key={t} className="pill">
+        {t}
+      </li>
+    ))}
+  </ul>
+);
+
+const FeatureList = ({ features }) => (
+  <ul className="space-y-2">
+    {features.map((f) => (
+      <li key={f} className="flex items-start gap-2.5 text-sm leading-relaxed text-fg/90">
+        <Icon name="Check" className="mt-[3px] h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} />
+        {f}
+      </li>
+    ))}
+  </ul>
+);
+
+const Problem = ({ text }) => (
+  <p className="text-sm leading-relaxed text-muted">
+    <span className="font-semibold text-fg">The problem: </span>
+    {text}
+  </p>
+);
+
+const FeaturedProject = ({ project }) => (
+  <Reveal>
+    <article
+      className="card group grid gap-8 p-5 sm:p-7 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-12 lg:p-9"
+      aria-labelledby={`${project.slug}-title`}
     >
-      <img
-        src={project.images[0]}
-        alt={`${project.title} preview`}
-        className="w-full h-full object-cover object-top"
-        loading="lazy"
-      />
-    </div>
-    <div className="grid grid-cols-2 gap-4 h-[110px] md:h-[130px]">
-      {project.images.slice(1).map((src, i) => (
-        <div key={i} className="rounded-xl overflow-hidden" style={{ background: '#111' }}>
-          <img
-            src={src}
-            alt={`${project.title} detail`}
-            className="w-full h-full object-cover object-top"
-            loading="lazy"
-          />
+      <ProjectImage project={project} priority sizes="(min-width: 1024px) 560px, (min-width: 640px) 90vw, 92vw" />
+      <div>
+        <p className="eyebrow">Featured · {project.category}</p>
+        <h3 id={`${project.slug}-title`} className="mt-3 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+          {project.name}
+        </h3>
+        <p className="mt-3 text-base leading-relaxed text-muted">{project.summary}</p>
+        <div className="mt-5">
+          <Problem text={project.problem} />
         </div>
-      ))}
-    </div>
-  </div>
+        <div className="mt-5">
+          <FeatureList features={project.features} />
+        </div>
+        <div className="mt-6">
+          <TechList tech={project.tech} />
+        </div>
+        <div className="mt-7">
+          <ProjectLinks project={project} />
+        </div>
+      </div>
+    </article>
+  </Reveal>
 );
 
-/* Individual sticky card */
-const StickyCard = ({ project, index }) => {
-  const wrapRef = useRef(null);
-  const isLast = index === projects.length - 1;
+const ProjectCard = ({ project, index }) => (
+  <Reveal as="li" delay={(index % 2) * 80} className="flex min-w-0">
+    <article
+      className="card card-hover group flex w-full flex-col p-5 sm:p-6"
+      aria-labelledby={`${project.slug}-title`}
+    >
+      <ProjectImage project={project} sizes="(min-width: 1024px) 540px, (min-width: 640px) 45vw, 90vw" />
+      <div className="mt-6 flex flex-1 flex-col">
+        <p className="eyebrow">{project.category}</p>
+        <h3 id={`${project.slug}-title`} className="mt-2.5 text-xl font-semibold tracking-tight text-fg">
+          {project.name}
+        </h3>
+        <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{project.summary}</p>
+        <div className="mt-4">
+          <Problem text={project.problem} />
+        </div>
+        <div className="mt-4">
+          <FeatureList features={project.features} />
+        </div>
+        <div className="mt-5">
+          <TechList tech={project.tech} />
+        </div>
+        <div className="mt-auto pt-6">
+          <ProjectLinks project={project} />
+        </div>
+      </div>
+    </article>
+  </Reveal>
+);
 
-  const { scrollYProgress } = useScroll({
-    target: wrapRef,
-    offset: ['start start', 'end start'],
-  });
-
-  const scale = useTransform(scrollYProgress, [0.45, 1], [1, 0.87]);
-  const opacity = useTransform(scrollYProgress, [0.72, 1], [1, 0.5]);
-
-  const TOP = 72 + index * 24;
+const Projects = () => {
+  const [featured, ...rest] = projects;
 
   return (
-    <div ref={wrapRef} style={{ minHeight: isLast ? 'auto' : '105vh' }}>
-      <motion.div
-        style={{
-          scale: isLast ? undefined : scale,
-          opacity: isLast ? undefined : opacity,
-          position: isLast ? 'relative' : 'sticky',
-          top: isLast ? undefined : `${TOP}px`,
-          transformOrigin: 'top center',
-        }}
-        className="rounded-2xl md:rounded-3xl overflow-hidden border border-white/8"
-      >
-        <div
-          className="flex flex-col md:flex-row"
-          style={{ background: project.cardBg, minHeight: '72vh' }}
-        >
-          {/* Left: info panel */}
-          <div className="flex flex-col justify-between p-7 md:p-12 md:w-[42%] flex-shrink-0">
-            <div>
-              <div className="flex items-center justify-between mb-8">
-                <span className="font-kanit text-white/20 text-sm tabular-nums">{project.num}</span>
-                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-medium ${project.statusStyle}`}>
-                  <span className={`w-1.5 h-1.5 rounded-full animate-pulse flex-shrink-0 ${project.dotStyle}`} />
-                  {project.status}
-                </span>
-              </div>
+    <section id="work" className="section border-t border-white/[0.06]" aria-labelledby="work-title">
+      <div className="container-page">
+        <SectionHeading
+          id="work-title"
+          eyebrow="Selected work"
+          title="Real projects, live on the web"
+          lead="A selection of websites and web apps I’ve built. Each one is live, so you can click through and see how it works."
+        />
 
-              <h3
-                className="font-kanit font-black text-white leading-none tracking-tight mb-5"
-                style={{ fontSize: 'clamp(1.9rem, 3.5vw, 3.2rem)' }}
-              >
-                {project.title}
-              </h3>
-
-              <p className="text-white/45 text-sm md:text-base leading-relaxed mb-8">
-                {project.desc}
-              </p>
-
-              <div className="flex flex-wrap gap-2">
-                {project.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="text-xs text-white/35 border border-white/10 rounded-full px-3 py-1"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-10">
-              <LiveProjectButton
-                href={project.href}
-                label={project.status === 'Demo' ? 'Call Demo' : 'Live Project'}
-              />
-            </div>
-          </div>
-
-          {/* Right: screenshots or designed visual */}
-          {project.type === 'visual' ? <VoiceVisual /> : <ScreenshotPanel project={project} />}
+        <div className="mt-12 space-y-5 lg:space-y-6">
+          <FeaturedProject project={featured} />
+          <ul className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
+            {rest.map((project, i) => (
+              <ProjectCard key={project.slug} project={project} index={i} />
+            ))}
+          </ul>
         </div>
-      </motion.div>
-    </div>
+
+        <Reveal className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-muted">More code and experiments are available on GitHub.</p>
+          <Button href={site.github} external variant="secondary">
+            <GithubIcon className="h-4 w-4" />
+            Browse GitHub
+          </Button>
+        </Reveal>
+      </div>
+    </section>
   );
 };
-
-const Projects = () => (
-  <section id="work" className="px-6 md:px-10 py-24 max-w-7xl mx-auto">
-    <FadeIn>
-      <p className="text-xs text-white/25 uppercase tracking-widest mb-14">Selected Work</p>
-    </FadeIn>
-
-    <div className="flex flex-col gap-4">
-      {projects.map((project, i) => (
-        <StickyCard key={project.num} project={project} index={i} />
-      ))}
-    </div>
-  </section>
-);
 
 export default Projects;

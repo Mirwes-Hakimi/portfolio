@@ -2,20 +2,166 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07070e" />
-    <meta name="description" content="KBL Web Solutions — a web and AI development studio crafting custom agents, voice assistants, and modern web apps." />
-    <meta property="og:title" content="KBL Web Solutions — Web &amp; AI Agent Studio" />
-    <meta property="og:description" content="Custom AI agents, voice assistants, and modern web apps that actually ship." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>KBL Web Solutions | Web Development, Web Apps &amp; AI Integration</title>
+    <meta
+      name="description"
+      content="Modern business websites, custom web applications and AI integration for growing businesses. Based in the Bay Area, California. Get a free project estimate."
+    />
+    <link rel="canonical" href="https://www.kblwebsolutions.com/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Mirwes Hakimi" />
+
+    <meta name="theme-color" content="#07080f" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <meta property="og:site_name" content="KBL Web Solutions" />
+    <meta property="og:url" content="https://www.kblwebsolutions.com/" />
+    <meta property="og:title" content="KBL Web Solutions | Web Development, Web Apps &amp; AI Integration" />
+    <meta
+      property="og:description"
+      content="Modern websites, custom web applications and AI-powered solutions for growing businesses in the Bay Area, California."
+    />
+    <meta property="og:image" content="https://www.kblwebsolutions.com/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="KBL Web Solutions: modern websites, web apps and AI solutions for growing businesses"
+    />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KBL Web Solutions | Web Development, Web Apps &amp; AI Integration" />
+    <meta
+      name="twitter:description"
+      content="Modern websites, custom web applications and AI-powered solutions for growing businesses in the Bay Area, California."
+    />
+    <meta name="twitter:image" content="https://www.kblwebsolutions.com/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="KBL Web Solutions: modern websites, web apps and AI solutions for growing businesses"
+    />
+
+    <!-- Icons & manifest -->
+    <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%2307070e%22/><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22url(%23g)%22 opacity=%220.9%22/><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%234338ca%22/><stop offset=%22100%25%22 stop-color=%22%237c3aed%22/></linearGradient></defs><text y=%22.85em%22 x=%2214%22 font-size=%2266%22 font-family=%22system-ui,sans-serif%22 font-weight=%22900%22 fill=%22white%22>K</text></svg>" />
-    <title>KBL Web Solutions — Web &amp; AI Agent Studio</title>
+
+    <!-- Fonts: self-hosted (latin subset) to avoid a render-blocking third-party stylesheet -->
+    <link rel="preload" href="%PUBLIC_URL%/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: 'Inter';
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url('/fonts/inter-latin-variable.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+        font-family: 'JetBrains Mono';
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url('/fonts/jetbrains-mono-latin-500.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+    </style>
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://www.kblwebsolutions.com/#website",
+            "url": "https://www.kblwebsolutions.com/",
+            "name": "KBL Web Solutions",
+            "description": "Modern business websites, custom web applications and AI integration for growing businesses.",
+            "inLanguage": "en-US",
+            "publisher": { "@id": "https://www.kblwebsolutions.com/#business" }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://www.kblwebsolutions.com/#business",
+            "name": "KBL Web Solutions",
+            "url": "https://www.kblwebsolutions.com/",
+            "logo": "https://www.kblwebsolutions.com/icon-512.png",
+            "image": "https://www.kblwebsolutions.com/og-image.png",
+            "description": "KBL Web Solutions designs and builds modern business websites, custom web applications, AI integrations and AI agents for small and growing businesses.",
+            "email": "mirwes210@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressRegion": "CA",
+              "addressCountry": "US"
+            },
+            "areaServed": [
+              { "@type": "AdministrativeArea", "name": "San Francisco Bay Area" },
+              { "@type": "State", "name": "California" }
+            ],
+            "founder": { "@id": "https://www.kblwebsolutions.com/#founder" },
+            "knowsAbout": [
+              "Web development",
+              "Custom web applications",
+              "AI integration",
+              "AI agents",
+              "Frontend development",
+              "React",
+              "Next.js"
+            ],
+            "sameAs": [
+              "https://github.com/Mirwes-Hakimi",
+              "https://www.linkedin.com/in/mirwes-hakimi-065b651b7"
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Web development and AI services",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website Development" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Application Development" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Integration" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Agents & Automation" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website Redesign" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business Technology Solutions" } }
+              ]
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://www.kblwebsolutions.com/#founder",
+            "name": "Mirwes Hakimi",
+            "jobTitle": "Founder and Web Developer",
+            "worksFor": { "@id": "https://www.kblwebsolutions.com/#business" },
+            "url": "https://www.kblwebsolutions.com/",
+            "sameAs": [
+              "https://github.com/Mirwes-Hakimi",
+              "https://www.linkedin.com/in/mirwes-hakimi-065b651b7"
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
+    <noscript>
+      <div style="max-width: 640px; margin: 0 auto; padding: 96px 24px; font-family: system-ui, sans-serif; color: #f4f5fa; line-height: 1.6">
+        <h1>KBL Web Solutions</h1>
+        <p>
+          Modern websites, custom web applications and AI-powered solutions for growing businesses in the Bay Area,
+          California. Please enable JavaScript to view this site.
+        </p>
+        <p>Contact: <a href="mailto:mirwes210@gmail.com" style="color: #a5b4fc">mirwes210@gmail.com</a></p>
+      </div>
+    </noscript>
     <div id="root"></div>
   </body>
 </html>

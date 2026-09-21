@@ -1,26 +1,33 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import MarqueeSection from './components/MarqueeSection';
-import About from './components/About';
+import TechStrip from './components/TechStrip';
 import Services from './components/Services';
 import Projects from './components/Projects';
+import AICapabilities from './components/AICapabilities';
+import Process from './components/Process';
+import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 function App() {
   return (
-    <div style={{ backgroundColor: '#07070e', color: '#ffffff', minHeight: '100vh' }}>
+    <>
+      <a href="#main" className="skip-link">
+        Skip to main content
+      </a>
       <Navbar />
-      <main>
+      <main id="main">
         <Hero />
-        <MarqueeSection />
-        <About />
+        <TechStrip />
         <Services />
         <Projects />
+        <AICapabilities />
+        <Process />
+        <About />
         <Contact />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }
 
