@@ -7,6 +7,8 @@ export const site = {
   name: 'KBL Web Solutions',
   owner: 'Mirwes Hakimi',
   url: 'https://www.kblwebsolutions.com',
+  // TODO(Hakimi): replace with your business email on kblwebsolutions.com once it is set up.
+  // Also update the "email" in the JSON-LD block in public/index.html.
   email: 'mirwes210@gmail.com',
   location: 'Bay Area, California',
   github: 'https://github.com/Mirwes-Hakimi',
@@ -22,6 +24,7 @@ export const emailjs = {
 
 export const navLinks = [
   { label: 'Services', id: 'services' },
+  { label: 'Voice AI', id: 'voice' },
   { label: 'Work', id: 'work' },
   { label: 'AI', id: 'ai' },
   { label: 'Process', id: 'process' },
@@ -36,16 +39,30 @@ export const technologies = [
   'Node.js',
   'Vite',
   'OpenAI API',
+  'Retell AI',
   'Vercel',
 ];
 
+/**
+ * startingPrice: TODO(Hakimi): fill in each service's starting price as a string, e.g. 'From $X'.
+ * While it is empty, nothing is shown on the card.
+ */
 export const services = [
+  {
+    icon: 'PhoneCall',
+    title: 'AI Phone Receptionist',
+    description:
+      'A voice agent that answers your business line day and night, answers common questions, checks your real availability and books appointments into your calendar.',
+    benefit: 'Stop losing customers to missed calls.',
+    startingPrice: '',
+  },
   {
     icon: 'Globe',
     title: 'Website Development',
     description:
       'Fast, mobile-first business websites, including multilingual sites, built with React and Next.js and set up to be found on search engines.',
     benefit: 'Look credible and get found by the customers you want.',
+    startingPrice: '',
   },
   {
     icon: 'LayoutDashboard',
@@ -53,6 +70,7 @@ export const services = [
     description:
       'Custom booking tools, portals, dashboards and internal apps designed around how your business actually runs.',
     benefit: 'Replace spreadsheets and manual steps with one clean tool.',
+    startingPrice: '',
   },
   {
     icon: 'BrainCircuit',
@@ -60,6 +78,7 @@ export const services = [
     description:
       'Add chat, search, summaries or content tools to your website or app using the OpenAI API and your own business rules.',
     benefit: 'Answer questions faster and save your team time.',
+    startingPrice: '',
   },
   {
     icon: 'Bot',
@@ -67,6 +86,7 @@ export const services = [
     description:
       'Assistants that take on repetitive work: sorting inquiries, drafting replies, updating records and triggering workflows.',
     benefit: 'Free your team for the work only people can do.',
+    startingPrice: '',
   },
   {
     icon: 'RefreshCw',
@@ -74,6 +94,7 @@ export const services = [
     description:
       'Modernize an outdated site with a cleaner design, faster loading and a better mobile experience, while keeping your brand.',
     benefit: 'Turn a dated site into one that earns trust.',
+    startingPrice: '',
   },
   {
     icon: 'Plug',
@@ -81,6 +102,7 @@ export const services = [
     description:
       'Connect contact forms, email, payments and third-party tools so your website works with the rest of your business.',
     benefit: 'Fewer tools to juggle and a smoother customer journey.',
+    startingPrice: '',
   },
 ];
 
@@ -90,6 +112,25 @@ const img = (name) => ({
 });
 
 export const projects = [
+  {
+    slug: 'best-driving-school',
+    name: 'Best Driving School',
+    category: 'AI voice agent · Booking website',
+    summary:
+      'A booking website and AI phone receptionist for a driving school serving the Bay Area and Sacramento.',
+    problem:
+      'A driving school needs to take bookings by phone and online, even while its instructors are out teaching.',
+    features: [
+      'AI phone agent that books lessons straight onto the school’s Google Calendar',
+      'Checks both instructors’ schedules, with 30 minutes of travel time between lessons, before it books',
+      'Finds a caller’s upcoming lesson from the phone number they call from',
+      'Website quick-book with ZIP-based pricing for 40+ service areas',
+    ],
+    tech: ['Retell AI', 'React', 'Vite', 'Firebase', 'Google Calendar API', 'Vercel'],
+    image: img('best-driving-school'),
+    alt: 'Homepage of Best Driving School, a Bay Area and Sacramento driving school website with online booking and an AI phone agent',
+    live: 'https://www.yourbds.com',
+  },
   {
     slug: 'dmv-permit-quiz',
     name: 'DMV Permit Quiz',
@@ -183,6 +224,62 @@ export const projects = [
     live: 'https://danville-driving-school.vercel.app',
   },
 ];
+
+/**
+ * AI phone receptionist section (#voice).
+ * demoPhone: TODO(Hakimi): add the number prospects can call to hear a demo agent,
+ * written the way it should be shown, e.g. '(555) 555-0100'. While it is empty,
+ * the section shows a "Book a free demo" button that goes to the contact form.
+ */
+export const voiceAgent = {
+  demoPhone: '',
+  features: [
+    {
+      icon: 'Clock',
+      title: 'Answers every call, 24/7',
+      description: 'Nights, weekends and busy hours, your callers reach a friendly voice instead of voicemail.',
+    },
+    {
+      icon: 'CalendarCheck',
+      title: 'Books into your calendar',
+      description: 'Checks who is free, with your rules such as travel time between jobs, then books the appointment.',
+    },
+    {
+      icon: 'MessageSquare',
+      title: 'Answers your FAQs',
+      description: 'Prices, hours, service areas and policies, answered from the information you provide.',
+    },
+    {
+      icon: 'Search',
+      title: 'Looks up existing bookings',
+      description: 'Finds a customer’s next appointment from the number they call from.',
+    },
+    {
+      icon: 'Languages',
+      title: 'Speaks your customers’ language',
+      description: 'Replies in the language the caller uses, such as English, Spanish or Farsi.',
+    },
+    {
+      icon: 'Headset',
+      title: 'Hands off to you',
+      description: 'When a call needs a person, it takes the details so you can call back.',
+    },
+  ],
+  // Real call flow of the Best Driving School agent.
+  caseStudy: {
+    name: 'Best Driving School',
+    steps: [
+      { title: 'A caller asks for a lesson', text: 'The agent collects the student’s details and preferred time.' },
+      {
+        title: 'It checks real availability',
+        text: 'Both instructors’ calendars, with 30 minutes of travel time between lessons.',
+      },
+      { title: 'It books the lesson', text: 'The lesson goes straight onto the school’s Google Calendar.' },
+      { title: 'Or it offers another time', text: 'If that slot is taken, it suggests the next one that works.' },
+    ],
+    stack: ['Retell AI', 'Google Calendar', 'Firebase'],
+  },
+};
 
 export const aiCapabilities = [
   {
@@ -284,6 +381,7 @@ export const principles = [
 ];
 
 export const projectTypes = [
+  'AI phone receptionist',
   'New website',
   'Website redesign',
   'Custom web application',

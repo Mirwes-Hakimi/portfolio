@@ -4,7 +4,7 @@ import Icon from './ui/Icon';
 const assurances = [
   'Free project estimate',
   'Reply within 24 hours',
-  'Websites, apps & AI under one roof',
+  'Websites, apps, AI & voice agents under one roof',
 ];
 
 /* Illustrative snippet showing what an AI integration looks like in a Next.js app. */
@@ -116,8 +116,8 @@ const Hero = () => (
         </h1>
 
         <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-          I’m Mirwes, and I build modern websites, custom web applications and AI-powered tools for small and growing
-          businesses, helping you strengthen your online presence and streamline the way you work.
+          I’m Mirwes, and I build modern websites, custom web applications and AI-powered tools, including AI phone
+          receptionists that answer and book calls, for small and growing businesses.
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
