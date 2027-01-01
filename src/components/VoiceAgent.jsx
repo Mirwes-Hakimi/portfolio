@@ -4,8 +4,11 @@ import Button from './ui/Button';
 import SectionHeading from './ui/SectionHeading';
 import { voiceAgent } from '../data/content';
 
-/* "tel:" link from a display number such as "(555) 555-0100". */
-const telHref = (phone) => `tel:${phone.replace(/[^\d+]/g, '')}`;
+/* "tel:" link from a display number such as "(555) 555-0100" (US numbers get +1). */
+const telHref = (phone) => {
+  const digits = phone.replace(/[^\d+]/g, '');
+  return `tel:${digits.startsWith('+') ? digits : `+1${digits}`}`;
+};
 
 const CaseStudy = ({ caseStudy }) => (
   <div className="card p-6 sm:p-7" role="group" aria-labelledby="voice-case-title">

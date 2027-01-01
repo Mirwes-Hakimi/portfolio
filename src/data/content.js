@@ -9,6 +9,8 @@ export const site = {
   url: 'https://www.kblwebsolutions.com',
   // Also update the "email" in the JSON-LD block and the noscript fallback in public/index.html.
   email: 'kblwebsolutions@gmail.com',
+  // Shown as written; also in the JSON-LD "telephone" in public/index.html.
+  phone: '(925) 940-6345',
   location: 'Bay Area, California',
   github: 'https://github.com/Mirwes-Hakimi',
   linkedin: 'https://www.linkedin.com/in/mirwes-hakimi-065b651b7',
@@ -226,12 +228,11 @@ export const projects = [
 
 /**
  * AI phone receptionist section (#voice).
- * demoPhone: TODO(Hakimi): add the number prospects can call to hear a demo agent,
- * written the way it should be shown, e.g. '(555) 555-0100'. While it is empty,
- * the section shows a "Book a free demo" button that goes to the contact form.
+ * demoPhone: the number prospects can call to hear a demo agent, written the way it
+ * should be shown. If empty, the section shows a "Book a free demo" button instead.
  */
 export const voiceAgent = {
-  demoPhone: '',
+  demoPhone: '(925) 940-6345',
   features: [
     {
       icon: 'Clock',

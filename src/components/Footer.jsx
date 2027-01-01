@@ -37,6 +37,17 @@ const Footer = () => (
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-subtle">Get in touch</p>
           <ul className="mt-4 space-y-3 text-sm">
+            {site.phone && (
+              <li>
+                <a
+                  href={`tel:+1${site.phone.replace(/\D/g, '')}`}
+                  className="inline-flex items-center gap-2 text-muted transition-colors hover:text-fg"
+                >
+                  <Icon name="PhoneCall" className="h-4 w-4" />
+                  {site.phone}
+                </a>
+              </li>
+            )}
             <li>
               <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 text-muted transition-colors hover:text-fg">
                 <Icon name="Mail" className="h-4 w-4" />
