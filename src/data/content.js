@@ -7,9 +7,8 @@ export const site = {
   name: 'KBL Web Solutions',
   owner: 'Mirwes Hakimi',
   url: 'https://www.kblwebsolutions.com',
-  // TODO(Hakimi): replace with your business email on kblwebsolutions.com once it is set up.
-  // Also update the "email" in the JSON-LD block in public/index.html.
-  email: 'mirwes210@gmail.com',
+  // Also update the "email" in the JSON-LD block and the noscript fallback in public/index.html.
+  email: 'kblwebsolutions@gmail.com',
   location: 'Bay Area, California',
   github: 'https://github.com/Mirwes-Hakimi',
   linkedin: 'https://www.linkedin.com/in/mirwes-hakimi-065b651b7',
