@@ -2,6 +2,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import TechStrip from './components/TechStrip';
 import Services from './components/Services';
+import VoiceAgent from './components/VoiceAgent';
 import Projects from './components/Projects';
 import AICapabilities from './components/AICapabilities';
 import Process from './components/Process';
@@ -20,6 +21,7 @@ function App() {
         <Hero />
         <TechStrip />
         <Services />
+        <VoiceAgent />
         <Projects />
         <AICapabilities />
         <Process />

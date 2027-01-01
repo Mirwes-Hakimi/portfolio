@@ -25,7 +25,7 @@ public/
   images/projects/ # optimized WebP screenshots (720w + 1280w)
 src/
   data/content.js  # ALL copy: contact info, services, projects, AI capabilities, process
-  components/      # Navbar, Hero, TechStrip, Services, Projects, AICapabilities,
+  components/      # Navbar, Hero, TechStrip, Services, VoiceAgent, Projects, AICapabilities,
                    # Process, About, Contact, Footer
   components/ui/   # Button, Icon, Logo, Reveal, SectionHeading
   hooks/           # useActiveSection
@@ -37,6 +37,8 @@ Almost everything you'll want to change lives in [`src/data/content.js`](src/dat
 
 - **Contact details / links:** `site`
 - **Add a project:** add an entry to `projects` and drop `<slug>-720.webp` and `<slug>-1280.webp` (16:10 screenshots) into `public/images/projects/`. The first project is rendered as the featured card.
+- **AI phone receptionist section:** `voiceAgent` (features, the Best Driving School call flow, and `demoPhone`).
+- **Placeholders to fill (search for `TODO(Hakimi)`):** `voiceAgent.demoPhone` (shows a "Call the demo" button when set), `startingPrice` on each service (shown on the card when set), and `site.email` plus the JSON-LD `email` in `public/index.html` once a domain email exists.
 - **Contact form:** sends through EmailJS (`emailjs` in `content.js`; fields `user_name`, `user_email`, `message`). The "What do you need?" selection is prepended to `message`.
 
 Only add claims you can demonstrate: real links, real features, no invented metrics.

@@ -22,6 +22,11 @@ const Services = () => (
               </span>
               <h3 className="mt-5 text-lg font-semibold tracking-tight text-fg">{service.title}</h3>
               <p className="mb-5 mt-2.5 text-[15px] leading-relaxed text-muted">{service.description}</p>
+              {service.startingPrice && (
+                <p className="-mt-2 mb-5 font-mono text-xs uppercase tracking-[0.14em] text-indigo-300">
+                  {service.startingPrice}
+                </p>
+              )}
               <p className="mt-auto flex items-start gap-2.5 border-t border-white/[0.07] pt-5 text-sm font-medium text-fg">
                 <Icon name="Check" className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} />
                 {service.benefit}
