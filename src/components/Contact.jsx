@@ -80,6 +80,13 @@ const Contact = () => {
             </p>
 
             <ul className="mt-9 space-y-5">
+              {site.phone && (
+                <ContactMethod icon={<Icon name="PhoneCall" className="h-5 w-5" />} label="Phone">
+                  <a href={`tel:+1${site.phone.replace(/\D/g, '')}`} className="underline-offset-4 hover:underline">
+                    {site.phone}
+                  </a>
+                </ContactMethod>
+              )}
               <ContactMethod icon={<Icon name="Mail" className="h-5 w-5" />} label="Email">
                 <a href={`mailto:${site.email}`} className="underline-offset-4 hover:underline">
                   {site.email}
