@@ -91,7 +91,7 @@ const VoiceAgent = () => (
         </Reveal>
       </div>
 
-      <ul className="grid gap-3.5 sm:grid-cols-2">
+      <ul className="grid content-start gap-3.5 self-start sm:grid-cols-2">
         {voiceAgent.features.map((item, i) => (
           <Reveal as="li" key={item.title} delay={(i % 2) * 60} className="flex">
             <div className="card card-hover flex w-full items-start gap-4 p-5">
